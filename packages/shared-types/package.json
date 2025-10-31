@@ -1,0 +1,13 @@
+{
+  "name": "@kafka-ecommerce/shared-types",
+  "version": "1.0.0",
+  "description": "Shared TypeScript types for E-Commerce Platform",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "build": "tsc"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0"
+  }
+}

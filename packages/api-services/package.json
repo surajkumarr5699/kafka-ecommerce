@@ -1,0 +1,18 @@
+{
+  "name": "@kafka-ecommerce/api-services",
+  "version": "1.0.0",
+  "description": "Shared API services for E-Commerce Platform",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "build": "tsc"
+  },
+  "dependencies": {
+    "@kafka-ecommerce/shared-types": "file:../shared-types",
+    "axios": "^1.6.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0"
+  }
+}

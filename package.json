@@ -1,0 +1,33 @@
+{
+  "name": "kafka-ecommerce",
+  "version": "1.0.0",
+  "description": "Event-driven e-commerce system with Apache Kafka and microservices",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "services/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev --workspace=@ecommerce/order-service\" \"npm run dev --workspace=@ecommerce/payment-service\" \"npm run dev --workspace=@ecommerce/stock-service\" \"npm run dev --workspace=@ecommerce/notification-service\"",
+    "build": "npm run build --workspaces",
+    "build:common": "npm run build --workspace=@ecommerce/common",
+    "test": "npm run test --workspaces",
+    "lint": "npm run lint --workspaces",
+    "format": "npm run format --workspaces",
+    "clean": "rimraf node_modules && rimraf packages/*/node_modules && rimraf services/*/node_modules && rimraf admin-frontend/node_modules && rimraf frontend/node_modules && rimraf packages/*/dist && rimraf services/*/dist && rimraf admin-frontend/.next && rimraf frontend/.next",
+    "clean:install": "npm run clean && npm install",
+    "clean:docker": "docker-compose down -v && docker system prune -f",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "docker:logs": "docker-compose logs -f",
+    "setup": "npm install && npm run build:common"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "rimraf": "^5.0.5"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  }
+}
